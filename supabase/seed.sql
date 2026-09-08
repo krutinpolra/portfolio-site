@@ -1482,9 +1482,9 @@ insert into public.experiences (
 ) values (
   'my-benefits-platform', 'My Benefits Platform', 'A public-sector benefits platform focused on secure, accessible, and maintainable digital service delivery.',
   'Software Developer Co-op', 'Ontario Ministry (MPBSDP)', 'Toronto, ON',
-  'May 2025 - Dec 2025', 'Public Sector', 'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
+  'May 2025 - May 2026', 'Public Sector', 'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
   'https://mybenefits.mcss.gov.on.ca/auth/login', null, '2025-05-01',
-  '2025-12-01', 1
+  '2026-05-01', 1
 )
 on conflict (slug) do update set
   title = excluded.title,
@@ -1592,6 +1592,112 @@ select e.id, t.id, 5
 from public.experiences e
 join public.technologies t on t.name = 'WCAG'
 where e.slug = 'my-benefits-platform'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experiences (
+  slug, title, subtitle, role, organization, location, period, category,
+  summary, live_url, repo_url, published_date, updated_date, display_order
+) values (
+  'integrated-it-solutions', 'Junior Software Support Engineer', 'A technical support apprenticeship providing first-level troubleshooting, software testing, and documentation for clients and internal users.',
+  'Junior Software Support Engineer', 'Integrated I.T. Solutions', 'India',
+  'Oct 2021 - Feb 2023', 'Technical Support', 'Provided first-level technical support, software testing assistance, and documentation for clients and internal users while collaborating with development teams to resolve issues.',
+  null, null, '2021-10-01',
+  '2023-02-01', 2
+)
+on conflict (slug) do update set
+  title = excluded.title,
+  subtitle = excluded.subtitle,
+  role = excluded.role,
+  organization = excluded.organization,
+  location = excluded.location,
+  period = excluded.period,
+  category = excluded.category,
+  summary = excluded.summary,
+  live_url = excluded.live_url,
+  repo_url = excluded.repo_url,
+  published_date = excluded.published_date,
+  updated_date = excluded.updated_date,
+  display_order = excluded.display_order;
+
+delete from public.experience_highlights where experience_id = (select id from public.experiences where slug = 'integrated-it-solutions');
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Delivered first-level technical support to clients and internal users, troubleshooting software issues and guiding them to resolution.', 1
+from public.experiences where slug = 'integrated-it-solutions';
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Logged, tracked, and managed support tickets end-to-end, keeping issue records updated and closed on time.', 2
+from public.experiences where slug = 'integrated-it-solutions';
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Assisted in testing software updates, bug fixes, and new features, and maintained user guides and knowledge base documentation.', 3
+from public.experiences where slug = 'integrated-it-solutions';
+
+delete from public.experience_metrics where experience_id = (select id from public.experiences where slug = 'integrated-it-solutions');
+
+delete from public.experience_sections where experience_id = (select id from public.experiences where slug = 'integrated-it-solutions');
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'Why This Work Mattered', array['This role was my introduction to professional software support: helping real users through real issues, under the expectation that every ticket gets tracked and resolved.', 'It built the foundation for how I approach production work today, since good support work depends on the same care for clarity, reliability, and communication that good engineering does.']::text[], null, null, 1
+from public.experiences where slug = 'integrated-it-solutions';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'How It Worked', array['I handled incoming issues from clients and internal users through email, phone, and chat, diagnosing problems and walking users through fixes.', 'Alongside support, I assisted in testing software updates and new features before release, and kept documentation such as user guides, FAQs, and knowledge base articles current so users could self-serve.']::text[], null, null, 2
+from public.experiences where slug = 'integrated-it-solutions';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'Key Contributions', null, null, array['Logged and tracked every reported issue in the ticketing system, ensuring timely updates and closure.', 'Relayed user feedback and bug reports to the development team and suggested improvements based on real usage patterns.', 'Helped conduct training sessions and build training materials so users could better understand the software.', 'Monitored software systems for performance issues and escalated higher-level problems to senior engineers when needed.']::text[], 3
+from public.experiences where slug = 'integrated-it-solutions';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'What I Learned', array['I learned how to communicate technical solutions clearly to non-technical users, how to prioritize and track issues under a ticketing workflow, and how support work directly feeds back into product quality.', 'This experience shaped my habit of documenting decisions and treating user feedback as a first-class input to engineering work.']::text[], null, null, 4
+from public.experiences where slug = 'integrated-it-solutions';
+
+insert into public.technologies (name) values ('Technical Support') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Software Testing') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Ticketing Systems') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Documentation') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Version Control') on conflict (name) do nothing;
+
+delete from public.experience_technologies where experience_id = (select id from public.experiences where slug = 'integrated-it-solutions');
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 1
+from public.experiences e
+join public.technologies t on t.name = 'Technical Support'
+where e.slug = 'integrated-it-solutions'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 2
+from public.experiences e
+join public.technologies t on t.name = 'Software Testing'
+where e.slug = 'integrated-it-solutions'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 3
+from public.experiences e
+join public.technologies t on t.name = 'Ticketing Systems'
+where e.slug = 'integrated-it-solutions'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 4
+from public.experiences e
+join public.technologies t on t.name = 'Documentation'
+where e.slug = 'integrated-it-solutions'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 5
+from public.experiences e
+join public.technologies t on t.name = 'Version Control'
+where e.slug = 'integrated-it-solutions'
 on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
 
 insert into public.skill_groups (name, display_order)
@@ -1959,7 +2065,7 @@ select p.id, 'about.md', 'About Krutin Polra', 'markdown', '# About Krutin Polra
 
 Krutin Polra is a Computer Programming and Analysis graduate from Seneca Polytechnic (Advanced Diploma, GPA: 3.2) with hands-on experience building secure, scalable, and accessible web applications in both academic and production environments. :contentReference[oaicite:0]{index=0}
 
-He has professional experience as a Software Developer Co-op at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents.
+He has professional experience as a Software Developer Co-op at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents, and earlier professional experience as a Junior Software Support Engineer at Integrated I.T. Solutions, providing technical support, software testing, and documentation.
 
 Krutin enjoys solving complex problems by designing simple, efficient, and automated solutions. He focuses on building systems that are reliable, maintainable, and easy to use.
 
@@ -2041,6 +2147,15 @@ Krutin is strongest when combining:
 - Worked with CI/CD pipelines using Azure DevOps
 - Ensured UI met accessibility standards (WCAG compliance)
 - Collaborated in Agile teams (stand-ups, sprint planning, code reviews)
+
+### Junior Software Support Engineer
+
+**Integrated I.T. Solutions**
+
+- Provided first-level technical support to clients and internal users, troubleshooting and resolving software issues
+- Logged and tracked issues through ticketing systems and maintained technical documentation
+- Assisted in testing software updates, bug fixes, and new features prior to release
+- Collaborated with development teams to relay user feedback and report bugs
 
 ---
 
@@ -2129,7 +2244,7 @@ select null, 'about.md', 'About Krutin Polra', 'markdown', '# About Krutin Polra
 
 Krutin Polra is a Computer Programming and Analysis graduate from Seneca Polytechnic (Advanced Diploma, GPA: 3.2) with hands-on experience building secure, scalable, and accessible web applications in both academic and production environments. :contentReference[oaicite:0]{index=0}
 
-He has professional experience as a Software Developer Co-op at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents.
+He has professional experience as a Software Developer Co-op at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents, and earlier professional experience as a Junior Software Support Engineer at Integrated I.T. Solutions, providing technical support, software testing, and documentation.
 
 Krutin enjoys solving complex problems by designing simple, efficient, and automated solutions. He focuses on building systems that are reliable, maintainable, and easy to use.
 
@@ -2211,6 +2326,15 @@ Krutin is strongest when combining:
 - Worked with CI/CD pipelines using Azure DevOps
 - Ensured UI met accessibility standards (WCAG compliance)
 - Collaborated in Agile teams (stand-ups, sprint planning, code reviews)
+
+### Junior Software Support Engineer
+
+**Integrated I.T. Solutions**
+
+- Provided first-level technical support to clients and internal users, troubleshooting and resolving software issues
+- Logged and tracked issues through ticketing systems and maintained technical documentation
+- Assisted in testing software updates, bug fixes, and new features prior to release
+- Collaborated with development teams to relay user feedback and report bugs
 
 ---
 
@@ -2310,7 +2434,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  
-**Period:** May 2025 – December 2025  
+**Period:** May 2025 – May 2026  
 **Category:** Public Sector  
 **Platform:** My Benefits Platform  
 **URL:** https://mybenefits.mcss.gov.on.ca/auth/login
@@ -2375,6 +2499,61 @@ This experience reflects his ability to work on production systems with real-wor
 - How small engineering decisions improve system reliability at scale
 
 This experience also strengthened his foundation for building AI-powered systems, where reliability, structured data, and strong backend integration are critical.
+
+---
+
+## Junior Software Support Engineer
+
+**Organization:** Integrated I.T. Solutions  
+**Location:** India  
+**Period:** October 2021 – February 2023  
+**Category:** Technical Support (Apprenticeship)
+
+---
+
+## Summary
+
+Krutin worked as a Junior Software Support Engineer, providing first-level technical support to clients and internal users, assisting with software testing, and maintaining technical documentation.
+
+---
+
+## Responsibilities
+
+- Provided first-level technical support to clients and internal users, troubleshooting software issues and guiding them through resolutions
+- Logged, tracked, and managed reported issues using ticketing systems, keeping tickets updated and closed in a timely manner
+- Assisted in testing software updates, bug fixes, and new features before release
+- Maintained and updated technical documentation, including user guides, FAQs, and knowledge base articles
+- Communicated with users via email, phone, and chat to understand issues and provide solutions
+- Collaborated with software development teams to relay user feedback, report bugs, and suggest improvements
+- Assisted in conducting training sessions and creating training materials for users
+- Monitored software systems for performance issues and took proactive steps to mitigate risks
+- Escalated issues requiring higher-level intervention to senior engineers or developers
+
+---
+
+## Technologies And Skills
+
+- Software testing and defect tracking
+- Ticketing and issue-tracking systems
+- Technical documentation and knowledge base authoring
+- Version control
+- Agile development practices
+- Front-end development fundamentals
+
+---
+
+## Why This Experience Matters
+
+This role gave Krutin his first professional exposure to supporting real users and real software in production, requiring clear communication, disciplined issue tracking, and close collaboration with development teams.
+
+---
+
+## What Krutin Learned
+
+- How to communicate technical solutions clearly to non-technical users
+- How to prioritize and track issues through a structured ticketing workflow
+- The importance of documentation for helping users resolve issues independently
+- How support work and user feedback feed back into product quality
 
 ---
 
@@ -2451,6 +2630,7 @@ Krutin has both production-level experience and collaborative development experi
 - He has worked on a large-scale government application with real users
 - He has experience improving code quality, security, and accessibility
 - He has collaborated in Agile teams and CI/CD workflows
+- He has professional experience in technical support, software testing, and documentation from an earlier apprenticeship role
 - He has also mentored peers and contributed to team-based projects
 
 This combination makes him a well-rounded candidate with both technical and communication strengths.
@@ -2469,7 +2649,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  
-**Period:** May 2025 – December 2025  
+**Period:** May 2025 – May 2026  
 **Category:** Public Sector  
 **Platform:** My Benefits Platform  
 **URL:** https://mybenefits.mcss.gov.on.ca/auth/login
@@ -2534,6 +2714,61 @@ This experience reflects his ability to work on production systems with real-wor
 - How small engineering decisions improve system reliability at scale
 
 This experience also strengthened his foundation for building AI-powered systems, where reliability, structured data, and strong backend integration are critical.
+
+---
+
+## Junior Software Support Engineer
+
+**Organization:** Integrated I.T. Solutions  
+**Location:** India  
+**Period:** October 2021 – February 2023  
+**Category:** Technical Support (Apprenticeship)
+
+---
+
+## Summary
+
+Krutin worked as a Junior Software Support Engineer, providing first-level technical support to clients and internal users, assisting with software testing, and maintaining technical documentation.
+
+---
+
+## Responsibilities
+
+- Provided first-level technical support to clients and internal users, troubleshooting software issues and guiding them through resolutions
+- Logged, tracked, and managed reported issues using ticketing systems, keeping tickets updated and closed in a timely manner
+- Assisted in testing software updates, bug fixes, and new features before release
+- Maintained and updated technical documentation, including user guides, FAQs, and knowledge base articles
+- Communicated with users via email, phone, and chat to understand issues and provide solutions
+- Collaborated with software development teams to relay user feedback, report bugs, and suggest improvements
+- Assisted in conducting training sessions and creating training materials for users
+- Monitored software systems for performance issues and took proactive steps to mitigate risks
+- Escalated issues requiring higher-level intervention to senior engineers or developers
+
+---
+
+## Technologies And Skills
+
+- Software testing and defect tracking
+- Ticketing and issue-tracking systems
+- Technical documentation and knowledge base authoring
+- Version control
+- Agile development practices
+- Front-end development fundamentals
+
+---
+
+## Why This Experience Matters
+
+This role gave Krutin his first professional exposure to supporting real users and real software in production, requiring clear communication, disciplined issue tracking, and close collaboration with development teams.
+
+---
+
+## What Krutin Learned
+
+- How to communicate technical solutions clearly to non-technical users
+- How to prioritize and track issues through a structured ticketing workflow
+- The importance of documentation for helping users resolve issues independently
+- How support work and user feedback feed back into product quality
 
 ---
 
@@ -2610,6 +2845,7 @@ Krutin has both production-level experience and collaborative development experi
 - He has worked on a large-scale government application with real users
 - He has experience improving code quality, security, and accessibility
 - He has collaborated in Agile teams and CI/CD workflows
+- He has professional experience in technical support, software testing, and documentation from an earlier apprenticeship role
 - He has also mentored peers and contributed to team-based projects
 
 This combination makes him a well-rounded candidate with both technical and communication strengths.
@@ -4283,9 +4519,11 @@ Implemented features:
 
 Current experience:
 
-- Software Developer Co-op at Ontario Ministry (MPBSDP).
+- Software Developer Co-op at Ontario Ministry (MPBSDP), May 2025 - May 2026.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
+- Junior Software Support Engineer at Integrated I.T. Solutions, October 2021 - February 2023.
+- Focus areas included first-level technical support, software testing, ticketing workflows, and technical documentation.
 
 Why it matters:
 
@@ -4825,9 +5063,11 @@ Implemented features:
 
 Current experience:
 
-- Software Developer Co-op at Ontario Ministry (MPBSDP).
+- Software Developer Co-op at Ontario Ministry (MPBSDP), May 2025 - May 2026.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
+- Junior Software Support Engineer at Integrated I.T. Solutions, October 2021 - February 2023.
+- Focus areas included first-level technical support, software testing, ticketing workflows, and technical documentation.
 
 Why it matters:
 

@@ -366,11 +366,11 @@ const experiences = [
     role: 'Software Developer Co-op',
     organization: 'Ontario Ministry (MPBSDP)',
     location: 'Toronto, ON',
-    period: 'May 2025 - Dec 2025',
+    period: 'May 2025 - May 2026',
     category: 'Public Sector',
     liveUrl: 'https://mybenefits.mcss.gov.on.ca/auth/login',
     publishedDate: '2025-05-01',
-    updatedDate: '2025-12-01',
+    updatedDate: '2026-05-01',
     displayOrder: 1,
     summary:
       'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
@@ -417,6 +417,67 @@ const experiences = [
           'Balancing delivery speed with accessibility and security expectations.',
           'Understanding existing enterprise code paths before making changes.',
           'Keeping UI implementation aligned with detailed designs and requirements.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'integrated-it-solutions',
+    title: 'Junior Software Support Engineer',
+    subtitle:
+      'A technical support apprenticeship providing first-level troubleshooting, software testing, and documentation for clients and internal users.',
+    role: 'Junior Software Support Engineer',
+    organization: 'Integrated I.T. Solutions',
+    location: 'India',
+    period: 'Oct 2021 - Feb 2023',
+    category: 'Technical Support',
+    publishedDate: '2021-10-01',
+    updatedDate: '2023-02-01',
+    displayOrder: 2,
+    summary:
+      'Provided first-level technical support, software testing assistance, and documentation for clients and internal users while collaborating with development teams to resolve issues.',
+    technologies: [
+      'Technical Support',
+      'Software Testing',
+      'Ticketing Systems',
+      'Documentation',
+      'Version Control',
+    ],
+    metrics: [],
+    highlights: [
+      'Delivered first-level technical support to clients and internal users, troubleshooting software issues and guiding them to resolution.',
+      'Logged, tracked, and managed support tickets end-to-end, keeping issue records updated and closed on time.',
+      'Assisted in testing software updates, bug fixes, and new features, and maintained user guides and knowledge base documentation.',
+    ],
+    sections: [
+      {
+        title: 'Why This Work Mattered',
+        body: [
+          'This role was my introduction to professional software support: helping real users through real issues, under the expectation that every ticket gets tracked and resolved.',
+          'It built the foundation for how I approach production work today, since good support work depends on the same care for clarity, reliability, and communication that good engineering does.',
+        ],
+      },
+      {
+        title: 'How It Worked',
+        body: [
+          'I handled incoming issues from clients and internal users through email, phone, and chat, diagnosing problems and walking users through fixes.',
+          'Alongside support, I assisted in testing software updates and new features before release, and kept documentation such as user guides, FAQs, and knowledge base articles current so users could self-serve.',
+        ],
+      },
+      {
+        title: 'Key Contributions',
+        bullets: [
+          'Logged and tracked every reported issue in the ticketing system, ensuring timely updates and closure.',
+          'Relayed user feedback and bug reports to the development team and suggested improvements based on real usage patterns.',
+          'Helped conduct training sessions and build training materials so users could better understand the software.',
+          'Monitored software systems for performance issues and escalated higher-level problems to senior engineers when needed.',
+        ],
+      },
+      {
+        title: 'What I Learned',
+        body: [
+          'I learned how to communicate technical solutions clearly to non-technical users, how to prioritize and track issues under a ticketing workflow, and how support work directly feeds back into product quality.',
+          'This experience shaped my habit of documenting decisions and treating user feedback as a first-class input to engineering work.',
         ],
       },
     ],
