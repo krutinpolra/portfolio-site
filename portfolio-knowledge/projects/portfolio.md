@@ -98,9 +98,11 @@ Implemented features:
 
 Current experience:
 
-- Software Developer Co-op at Ontario Ministry (MPBSDP).
+- Software Developer Co-op at Ontario Ministry (MPBSDP), May 2025 - May 2026.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
+- Junior Software Support Engineer at Integrated I.T. Solutions, October 2021 - February 2023.
+- Focus areas included first-level technical support, software testing, ticketing workflows, and technical documentation.
 
 Why it matters:
 

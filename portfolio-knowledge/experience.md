@@ -8,7 +8,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  
-**Period:** May 2025 – December 2025  
+**Period:** May 2025 – May 2026  
 **Category:** Public Sector  
 **Platform:** My Benefits Platform  
 **URL:** https://mybenefits.mcss.gov.on.ca/auth/login
@@ -73,6 +73,61 @@ This experience reflects his ability to work on production systems with real-wor
 - How small engineering decisions improve system reliability at scale
 
 This experience also strengthened his foundation for building AI-powered systems, where reliability, structured data, and strong backend integration are critical.
+
+---
+
+## Junior Software Support Engineer
+
+**Organization:** Integrated I.T. Solutions  
+**Location:** India  
+**Period:** October 2021 – February 2023  
+**Category:** Technical Support (Apprenticeship)
+
+---
+
+## Summary
+
+Krutin worked as a Junior Software Support Engineer, providing first-level technical support to clients and internal users, assisting with software testing, and maintaining technical documentation.
+
+---
+
+## Responsibilities
+
+- Provided first-level technical support to clients and internal users, troubleshooting software issues and guiding them through resolutions
+- Logged, tracked, and managed reported issues using ticketing systems, keeping tickets updated and closed in a timely manner
+- Assisted in testing software updates, bug fixes, and new features before release
+- Maintained and updated technical documentation, including user guides, FAQs, and knowledge base articles
+- Communicated with users via email, phone, and chat to understand issues and provide solutions
+- Collaborated with software development teams to relay user feedback, report bugs, and suggest improvements
+- Assisted in conducting training sessions and creating training materials for users
+- Monitored software systems for performance issues and took proactive steps to mitigate risks
+- Escalated issues requiring higher-level intervention to senior engineers or developers
+
+---
+
+## Technologies And Skills
+
+- Software testing and defect tracking
+- Ticketing and issue-tracking systems
+- Technical documentation and knowledge base authoring
+- Version control
+- Agile development practices
+- Front-end development fundamentals
+
+---
+
+## Why This Experience Matters
+
+This role gave Krutin his first professional exposure to supporting real users and real software in production, requiring clear communication, disciplined issue tracking, and close collaboration with development teams.
+
+---
+
+## What Krutin Learned
+
+- How to communicate technical solutions clearly to non-technical users
+- How to prioritize and track issues through a structured ticketing workflow
+- The importance of documentation for helping users resolve issues independently
+- How support work and user feedback feed back into product quality
 
 ---
 
@@ -149,6 +204,7 @@ Krutin has both production-level experience and collaborative development experi
 - He has worked on a large-scale government application with real users
 - He has experience improving code quality, security, and accessibility
 - He has collaborated in Agile teams and CI/CD workflows
+- He has professional experience in technical support, software testing, and documentation from an earlier apprenticeship role
 - He has also mentored peers and contributed to team-based projects
 
 This combination makes him a well-rounded candidate with both technical and communication strengths.
