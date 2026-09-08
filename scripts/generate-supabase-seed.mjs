@@ -357,7 +357,7 @@ const projects = [
   },
 ];
 
-const experiences = [
+export const experiences = [
   {
     slug: 'my-benefits-platform',
     title: 'My Benefits Platform',
@@ -422,6 +422,59 @@ const experiences = [
     ],
   },
   {
+    slug: 'seneca-developer-club',
+    title: 'Seneca Software Developers Club',
+    subtitle:
+      'A student-led development club where members collaborated to build projects, improve technical skills, and support peer learning.',
+    role: 'Junior Developer',
+    organization: 'Seneca Software Developers Club (SSDC)',
+    location: 'Toronto, ON',
+    period: 'Oct 2024 - Dec 2024',
+    category: 'Academic / Collaborative Development',
+    publishedDate: '2024-10-01',
+    updatedDate: '2024-12-01',
+    displayOrder: 2,
+    summary:
+      'Collaborated with a student-led development club to build web projects, mentor peers, and support technical workshops focused on React, TypeScript, and API integration.',
+    technologies: ['TypeScript', 'JavaScript', 'React', 'CSS', 'REST APIs', 'MongoDB', 'MySQL'],
+    metrics: [],
+    highlights: [
+      'Collaborated with a team of students to build and improve web-based projects using React, TypeScript, and REST APIs.',
+      'Assisted other students in understanding programming concepts and debugging issues.',
+      'Supported technical workshops and learning sessions focused on React, TypeScript, and API integration.',
+    ],
+    sections: [
+      {
+        title: 'Why This Experience Mattered',
+        body: [
+          'Working in a student-led club meant building real projects while also being responsible for helping teammates understand the concepts behind them.',
+          'It sharpened both my technical range and my ability to communicate technical ideas clearly to people at different skill levels.',
+        ],
+      },
+      {
+        title: 'How It Worked',
+        body: [
+          'I worked alongside a team of students to plan, build, and improve club projects using modern web technologies, including TypeScript, React, and REST APIs backed by MongoDB and MySQL.',
+          'Outside of direct project work, I supported workshops and learning sessions that introduced other members to React, TypeScript, and API integration.',
+        ],
+      },
+      {
+        title: 'Key Contributions',
+        bullets: [
+          'Contributed to multiple feature updates across club projects.',
+          'Mentored peers through debugging sessions and concept explanations, improving learning outcomes.',
+          'Helped run technical workshops that increased member engagement with the club.',
+        ],
+      },
+      {
+        title: 'What I Learned',
+        body: [
+          'I learned how to explain technical concepts clearly, the value of teamwork and communication in a collaborative codebase, and how to build confidence tackling real-world coding scenarios alongside peers.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'integrated-it-solutions',
     title: 'Junior Software Support Engineer',
     subtitle:
@@ -433,7 +486,7 @@ const experiences = [
     category: 'Technical Support',
     publishedDate: '2021-10-01',
     updatedDate: '2023-02-01',
-    displayOrder: 2,
+    displayOrder: 3,
     summary:
       'Provided first-level technical support, software testing assistance, and documentation for clients and internal users while collaborating with development teams to resolve issues.',
     technologies: [

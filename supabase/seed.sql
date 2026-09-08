@@ -1598,11 +1598,135 @@ insert into public.experiences (
   slug, title, subtitle, role, organization, location, period, category,
   summary, live_url, repo_url, published_date, updated_date, display_order
 ) values (
+  'seneca-developer-club', 'Seneca Software Developers Club', 'A student-led development club where members collaborated to build projects, improve technical skills, and support peer learning.',
+  'Junior Developer', 'Seneca Software Developers Club (SSDC)', 'Toronto, ON',
+  'Oct 2024 - Dec 2024', 'Academic / Collaborative Development', 'Collaborated with a student-led development club to build web projects, mentor peers, and support technical workshops focused on React, TypeScript, and API integration.',
+  null, null, '2024-10-01',
+  '2024-12-01', 2
+)
+on conflict (slug) do update set
+  title = excluded.title,
+  subtitle = excluded.subtitle,
+  role = excluded.role,
+  organization = excluded.organization,
+  location = excluded.location,
+  period = excluded.period,
+  category = excluded.category,
+  summary = excluded.summary,
+  live_url = excluded.live_url,
+  repo_url = excluded.repo_url,
+  published_date = excluded.published_date,
+  updated_date = excluded.updated_date,
+  display_order = excluded.display_order;
+
+delete from public.experience_highlights where experience_id = (select id from public.experiences where slug = 'seneca-developer-club');
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Collaborated with a team of students to build and improve web-based projects using React, TypeScript, and REST APIs.', 1
+from public.experiences where slug = 'seneca-developer-club';
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Assisted other students in understanding programming concepts and debugging issues.', 2
+from public.experiences where slug = 'seneca-developer-club';
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Supported technical workshops and learning sessions focused on React, TypeScript, and API integration.', 3
+from public.experiences where slug = 'seneca-developer-club';
+
+delete from public.experience_metrics where experience_id = (select id from public.experiences where slug = 'seneca-developer-club');
+
+delete from public.experience_sections where experience_id = (select id from public.experiences where slug = 'seneca-developer-club');
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'Why This Experience Mattered', array['Working in a student-led club meant building real projects while also being responsible for helping teammates understand the concepts behind them.', 'It sharpened both my technical range and my ability to communicate technical ideas clearly to people at different skill levels.']::text[], null, null, 1
+from public.experiences where slug = 'seneca-developer-club';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'How It Worked', array['I worked alongside a team of students to plan, build, and improve club projects using modern web technologies, including TypeScript, React, and REST APIs backed by MongoDB and MySQL.', 'Outside of direct project work, I supported workshops and learning sessions that introduced other members to React, TypeScript, and API integration.']::text[], null, null, 2
+from public.experiences where slug = 'seneca-developer-club';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'Key Contributions', null, null, array['Contributed to multiple feature updates across club projects.', 'Mentored peers through debugging sessions and concept explanations, improving learning outcomes.', 'Helped run technical workshops that increased member engagement with the club.']::text[], 3
+from public.experiences where slug = 'seneca-developer-club';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'What I Learned', array['I learned how to explain technical concepts clearly, the value of teamwork and communication in a collaborative codebase, and how to build confidence tackling real-world coding scenarios alongside peers.']::text[], null, null, 4
+from public.experiences where slug = 'seneca-developer-club';
+
+insert into public.technologies (name) values ('TypeScript') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('JavaScript') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('React') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('CSS') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('REST APIs') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('MongoDB') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('MySQL') on conflict (name) do nothing;
+
+delete from public.experience_technologies where experience_id = (select id from public.experiences where slug = 'seneca-developer-club');
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 1
+from public.experiences e
+join public.technologies t on t.name = 'TypeScript'
+where e.slug = 'seneca-developer-club'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 2
+from public.experiences e
+join public.technologies t on t.name = 'JavaScript'
+where e.slug = 'seneca-developer-club'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 3
+from public.experiences e
+join public.technologies t on t.name = 'React'
+where e.slug = 'seneca-developer-club'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 4
+from public.experiences e
+join public.technologies t on t.name = 'CSS'
+where e.slug = 'seneca-developer-club'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 5
+from public.experiences e
+join public.technologies t on t.name = 'REST APIs'
+where e.slug = 'seneca-developer-club'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 6
+from public.experiences e
+join public.technologies t on t.name = 'MongoDB'
+where e.slug = 'seneca-developer-club'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 7
+from public.experiences e
+join public.technologies t on t.name = 'MySQL'
+where e.slug = 'seneca-developer-club'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experiences (
+  slug, title, subtitle, role, organization, location, period, category,
+  summary, live_url, repo_url, published_date, updated_date, display_order
+) values (
   'integrated-it-solutions', 'Junior Software Support Engineer', 'A technical support apprenticeship providing first-level troubleshooting, software testing, and documentation for clients and internal users.',
   'Junior Software Support Engineer', 'Integrated I.T. Solutions', 'India',
   'Oct 2021 - Feb 2023', 'Technical Support', 'Provided first-level technical support, software testing assistance, and documentation for clients and internal users while collaborating with development teams to resolve issues.',
   null, null, '2021-10-01',
-  '2023-02-01', 2
+  '2023-02-01', 3
 )
 on conflict (slug) do update set
   title = excluded.title,
