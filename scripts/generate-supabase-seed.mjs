@@ -363,7 +363,7 @@ export const experiences = [
     title: 'My Benefits Platform',
     subtitle:
       'A public-sector benefits platform focused on secure, accessible, and maintainable digital service delivery.',
-    role: 'Software Developer Co-op',
+    role: 'Software Developer',
     organization: 'Ontario Ministry (MPBSDP)',
     location: 'Toronto, ON',
     period: 'May 2025 - May 2026',
@@ -376,7 +376,7 @@ export const experiences = [
       'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
     technologies: ['Angular', 'TypeScript', 'REST APIs', 'Azure DevOps', 'WCAG'],
     metrics: [
-      { value: '80%', label: 'Test coverage lift' },
+      { value: '20→80%', label: 'Test coverage' },
       { value: '25%', label: 'Maintainability gain' },
       { value: '20%', label: 'Vulnerability reduction' },
     ],

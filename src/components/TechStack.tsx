@@ -141,7 +141,7 @@ function getSkillGroupLabel(name: string) {
   const labels: Record<string, string> = {
     'Frontend Development': 'Frontend',
     'Backend Development': 'Backend',
-    'Databases And Data Systems': 'Data Base Systems',
+    'Databases And Data Systems': 'Databases',
     'Cloud And Deployment': 'Cloud & Deployment',
     'AI And Applied Intelligence': 'AI & ML',
     'Testing, Security And Quality': 'Testing',

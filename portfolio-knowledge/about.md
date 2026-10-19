@@ -4,7 +4,7 @@
 
 Krutin Polra is a Computer Programming and Analysis graduate from Seneca Polytechnic (Advanced Diploma, GPA: 3.2) with hands-on experience building secure, scalable, and accessible web applications in both academic and production environments. :contentReference[oaicite:0]{index=0}
 
-He has professional experience as a Software Developer Co-op at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents, and earlier professional experience as a Junior Software Support Engineer at Integrated I.T. Solutions, providing technical support, software testing, and documentation.
+He has professional experience as a Software Developer at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents, and earlier professional experience as a Junior Software Support Engineer at Integrated I.T. Solutions, providing technical support, software testing, and documentation.
 
 Krutin enjoys solving complex problems by designing simple, efficient, and automated solutions. He focuses on building systems that are reliable, maintainable, and easy to use.
 
@@ -76,12 +76,12 @@ Krutin is strongest when combining:
 
 ## Professional Experience
 
-### Software Developer Co-op
+### Software Developer
 
 **Ontario Ministry of Public and Business Service Delivery (MyBenefits Team)**
 
 - Contributed to a large-scale government web platform using Angular, TypeScript, and REST APIs
-- Improved test coverage by 80% and enhanced maintainability through code quality improvements
+- Raised test coverage from 20% to 80% and enhanced maintainability through code quality improvements
 - Assisted in security testing using OWASP ZAP, helping reduce vulnerabilities by 20%
 - Worked with CI/CD pipelines using Azure DevOps
 - Ensured UI met accessibility standards (WCAG compliance)

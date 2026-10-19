@@ -1481,7 +1481,7 @@ insert into public.experiences (
   summary, live_url, repo_url, published_date, updated_date, display_order
 ) values (
   'my-benefits-platform', 'My Benefits Platform', 'A public-sector benefits platform focused on secure, accessible, and maintainable digital service delivery.',
-  'Software Developer Co-op', 'Ontario Ministry (MPBSDP)', 'Toronto, ON',
+  'Software Developer', 'Ontario Ministry (MPBSDP)', 'Toronto, ON',
   'May 2025 - May 2026', 'Public Sector', 'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
   'https://mybenefits.mcss.gov.on.ca/auth/login', null, '2025-05-01',
   '2026-05-01', 1
@@ -1518,7 +1518,7 @@ from public.experiences where slug = 'my-benefits-platform';
 delete from public.experience_metrics where experience_id = (select id from public.experiences where slug = 'my-benefits-platform');
 
 insert into public.experience_metrics (experience_id, value, label, display_order)
-select id, '80%', 'Test coverage lift', 1
+select id, '20→80%', 'Test coverage', 1
 from public.experiences where slug = 'my-benefits-platform';
 
 insert into public.experience_metrics (experience_id, value, label, display_order)
@@ -2189,7 +2189,7 @@ select p.id, 'about.md', 'About Krutin Polra', 'markdown', '# About Krutin Polra
 
 Krutin Polra is a Computer Programming and Analysis graduate from Seneca Polytechnic (Advanced Diploma, GPA: 3.2) with hands-on experience building secure, scalable, and accessible web applications in both academic and production environments. :contentReference[oaicite:0]{index=0}
 
-He has professional experience as a Software Developer Co-op at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents, and earlier professional experience as a Junior Software Support Engineer at Integrated I.T. Solutions, providing technical support, software testing, and documentation.
+He has professional experience as a Software Developer at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents, and earlier professional experience as a Junior Software Support Engineer at Integrated I.T. Solutions, providing technical support, software testing, and documentation.
 
 Krutin enjoys solving complex problems by designing simple, efficient, and automated solutions. He focuses on building systems that are reliable, maintainable, and easy to use.
 
@@ -2261,12 +2261,12 @@ Krutin is strongest when combining:
 
 ## Professional Experience
 
-### Software Developer Co-op
+### Software Developer
 
 **Ontario Ministry of Public and Business Service Delivery (MyBenefits Team)**
 
 - Contributed to a large-scale government web platform using Angular, TypeScript, and REST APIs
-- Improved test coverage by 80% and enhanced maintainability through code quality improvements
+- Raised test coverage from 20% to 80% and enhanced maintainability through code quality improvements
 - Assisted in security testing using OWASP ZAP, helping reduce vulnerabilities by 20%
 - Worked with CI/CD pipelines using Azure DevOps
 - Ensured UI met accessibility standards (WCAG compliance)
@@ -2368,7 +2368,7 @@ select null, 'about.md', 'About Krutin Polra', 'markdown', '# About Krutin Polra
 
 Krutin Polra is a Computer Programming and Analysis graduate from Seneca Polytechnic (Advanced Diploma, GPA: 3.2) with hands-on experience building secure, scalable, and accessible web applications in both academic and production environments. :contentReference[oaicite:0]{index=0}
 
-He has professional experience as a Software Developer Co-op at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents, and earlier professional experience as a Junior Software Support Engineer at Integrated I.T. Solutions, providing technical support, software testing, and documentation.
+He has professional experience as a Software Developer at the Ontario Ministry of Public and Business Service Delivery, where he contributed to large-scale public-sector applications used by Ontario residents, and earlier professional experience as a Junior Software Support Engineer at Integrated I.T. Solutions, providing technical support, software testing, and documentation.
 
 Krutin enjoys solving complex problems by designing simple, efficient, and automated solutions. He focuses on building systems that are reliable, maintainable, and easy to use.
 
@@ -2440,12 +2440,12 @@ Krutin is strongest when combining:
 
 ## Professional Experience
 
-### Software Developer Co-op
+### Software Developer
 
 **Ontario Ministry of Public and Business Service Delivery (MyBenefits Team)**
 
 - Contributed to a large-scale government web platform using Angular, TypeScript, and REST APIs
-- Improved test coverage by 80% and enhanced maintainability through code quality improvements
+- Raised test coverage from 20% to 80% and enhanced maintainability through code quality improvements
 - Assisted in security testing using OWASP ZAP, helping reduce vulnerabilities by 20%
 - Worked with CI/CD pipelines using Azure DevOps
 - Ensured UI met accessibility standards (WCAG compliance)
@@ -2554,7 +2554,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 ---
 
-## Software Developer Co-op
+## Software Developer
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  
@@ -2769,7 +2769,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 ---
 
-## Software Developer Co-op
+## Software Developer
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  
@@ -4643,7 +4643,7 @@ Implemented features:
 
 Current experience:
 
-- Software Developer Co-op at Ontario Ministry (MPBSDP), May 2025 - May 2026.
+- Software Developer at Ontario Ministry (MPBSDP), May 2025 - May 2026.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
 - Junior Software Support Engineer at Integrated I.T. Solutions, October 2021 - February 2023.
@@ -5187,7 +5187,7 @@ Implemented features:
 
 Current experience:
 
-- Software Developer Co-op at Ontario Ministry (MPBSDP), May 2025 - May 2026.
+- Software Developer at Ontario Ministry (MPBSDP), May 2025 - May 2026.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
 - Junior Software Support Engineer at Integrated I.T. Solutions, October 2021 - February 2023.

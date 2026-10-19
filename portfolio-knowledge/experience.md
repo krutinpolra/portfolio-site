@@ -4,7 +4,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 ---
 
-## Software Developer Co-op
+## Software Developer
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  

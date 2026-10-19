@@ -27,8 +27,8 @@ const EDUCATION: EducationEntry[] = [
     institution: 'Seneca Polytechnic',
     location: 'Toronto, ON',
     start: '2023-05-01',
-    end: '2026-05-01',
-    period: 'May 2023 - May 2026',
+    end: '2026-04-30',
+    period: 'May 2023 - Apr 2026',
     description:
       'A three-year advanced diploma covering full-stack development, databases, cloud, and software engineering fundamentals, completed with a 3.2 GPA out of 4.',
   },
@@ -37,9 +37,9 @@ const EDUCATION: EducationEntry[] = [
     degree: 'Bachelor of Computer Applications',
     institution: 'Manipal University Jaipur',
     location: 'Jaipur, India',
-    start: '2026-07-01',
-    end: '2029-07-01',
-    period: 'July 2026 - July 2029',
+    start: '2026-08-01',
+    end: '2029-08-01',
+    period: 'Aug 2026 - Aug 2029',
     description:
       'Continuing education building on the advanced diploma, with further coursework in computer applications and software development.',
   },
