@@ -2,7 +2,7 @@
 
 import { motion, type Variants } from 'framer-motion';
 import dynamic from 'next/dynamic';
-import { FaShieldAlt, FaUsers, FaHeadset } from 'react-icons/fa';
+import { FaShieldAlt, FaUsers, FaHeadset, FaHandHoldingHeart } from 'react-icons/fa';
 import type { IconType } from 'react-icons';
 import { MdOutlineWorkOutline } from 'react-icons/md';
 import Link from 'next/link';
@@ -14,6 +14,7 @@ const ParticleSnow = dynamic(
 );
 
 const iconBySlug: Record<string, IconType> = {
+  'hamdel-care-startup': FaHandHoldingHeart,
   'my-benefits-platform': FaShieldAlt,
   'seneca-developer-club': FaUsers,
   'integrated-it-solutions': FaHeadset,

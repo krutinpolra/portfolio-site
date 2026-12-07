@@ -359,6 +359,84 @@ const projects = [
 
 export const experiences = [
   {
+    slug: 'hamdel-care-startup',
+    title: 'Hamdel Care Platform',
+    subtitle:
+      'An early-stage care-service startup connecting care receivers with verified caregivers through dedicated mobile, desktop, and admin applications.',
+    role: 'Full-Stack Developer',
+    organization: 'Hamdel Pty Ltd',
+    location: 'Remote',
+    period: 'Dec 2025 - Jun 2026',
+    category: 'Startup',
+    publishedDate: '2025-12-01',
+    updatedDate: '2026-06-01',
+    displayOrder: 1,
+    summary:
+      'Helped build Hamdel, a startup care marketplace, by turning a detailed SRS into a full-stack platform spanning Care Receiver, Care Giver, and role-based Admin applications.',
+    technologies: [
+      'React',
+      'Node.js',
+      'Database Design',
+      'Role-Based Access Control',
+      'Booking System',
+      'Payment Workflows',
+      'Chat System',
+      'SRS Analysis',
+    ],
+    metrics: [
+      { value: '3', label: 'Connected applications' },
+      { value: '10+', label: 'Admin access roles' },
+      { value: '4', label: 'Caregiver matching methods' },
+    ],
+    highlights: [
+      'Translated the "Data Classification and Use Cases" SRS into data models, reusable reference tables, and implementation-ready user flows.',
+      'Built care request, booking, matching, wallet/escrow, and chat workflows across the Care Receiver and Care Giver apps.',
+      'Designed role-based admin modules for orders, caregiver verification, support tickets, finance, compliance, and reporting.',
+    ],
+    sections: [
+      {
+        title: 'Why This Work Mattered',
+        body: [
+          'Hamdel is a startup building a care marketplace where families book in-home care and caregivers are verified before they can accept work. The product handles medical information, payments, and live bookings, so it has to be trustworthy from day one.',
+          'Working at an early-stage company meant owning features end to end, from reading requirements to modeling data to shipping the screens people actually use.',
+        ],
+      },
+      {
+        title: 'How It Worked',
+        body: [
+          'The platform is split into three surfaces: a Care Receiver app for booking care for yourself or a loved one, a Care Giver app for credentials, availability, and appointments, and a desktop Admin panel for running daily operations.',
+          'I worked from the SRS and its use cases (registration with OTP and KYC, profile completion, care requests, matching, and credential evaluation), turning each flow into screens, validation rules, and the database records it reads and writes.',
+        ],
+      },
+      {
+        title: 'Key Decisions',
+        bullets: [
+          'Modeled repeated values (relationships, languages, health conditions, services and rates) as admin-editable reference tables instead of hard-coded options.',
+          'Favored selection inputs over free typing to keep data clean and forms fast to complete.',
+          'Kept save, close, and form-progression behavior consistent across all three apps.',
+          'Scoped admin permissions per role so sensitive medical and financial data is only visible to the teams that need it.',
+        ],
+      },
+      {
+        title: 'Challenges',
+        quote:
+          'The main challenge was turning a large, evolving SRS into a consistent product while requirements were still being refined in weekly meetings.',
+        bullets: [
+          'Handling medical and safety information with compliance-aware access rules.',
+          'Supporting four matching methods (fast request, top-rated pick, marketplace broadcast, and rebooking) on one booking model.',
+          'Keeping shared tables such as services and ticket categories identical across the Care Receiver, Care Giver, and Admin apps.',
+        ],
+      },
+      {
+        title: 'What I Learned',
+        body: [
+          'I learned how much a startup product depends on getting the data model right early: reusable tables, clear ownership of records, and well-defined flows made every later feature easier to build.',
+          'It also strengthened my ability to work directly from requirements documents, ask the right clarifying questions, and design role-based systems that handle sensitive data responsibly.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'my-benefits-platform',
     title: 'My Benefits Platform',
     subtitle:
@@ -371,7 +449,7 @@ export const experiences = [
     liveUrl: 'https://mybenefits.mcss.gov.on.ca/auth/login',
     publishedDate: '2025-05-01',
     updatedDate: '2026-05-01',
-    displayOrder: 1,
+    displayOrder: 2,
     summary:
       'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
     technologies: ['Angular', 'TypeScript', 'REST APIs', 'Azure DevOps', 'WCAG'],
@@ -433,7 +511,7 @@ export const experiences = [
     category: 'Academic / Collaborative Development',
     publishedDate: '2024-10-01',
     updatedDate: '2024-12-01',
-    displayOrder: 2,
+    displayOrder: 3,
     summary:
       'Collaborated with a student-led development club to build web projects, mentor peers, and support technical workshops focused on React, TypeScript, and API integration.',
     technologies: ['TypeScript', 'JavaScript', 'React', 'CSS', 'REST APIs', 'MongoDB', 'MySQL'],
@@ -486,7 +564,7 @@ export const experiences = [
     category: 'Technical Support',
     publishedDate: '2021-10-01',
     updatedDate: '2023-02-01',
-    displayOrder: 3,
+    displayOrder: 4,
     summary:
       'Provided first-level technical support, software testing assistance, and documentation for clients and internal users while collaborating with development teams to resolve issues.',
     technologies: [

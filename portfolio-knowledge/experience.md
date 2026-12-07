@@ -4,6 +4,62 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 ---
 
+## Full-Stack Developer
+
+**Organization:** Hamdel Pty Ltd (startup)  
+**Location:** Remote  
+**Period:** December 2025 – June 2026  
+**Category:** Startup  
+**Platform:** Hamdel Care Platform
+
+---
+
+## Summary
+
+Krutin worked at Hamdel, an early-stage startup building a care marketplace that connects care receivers (patients and their families) with verified caregivers.
+
+He helped turn a detailed SRS ("Data Classification and Use Cases") into a full-stack platform with three connected applications: a Care Receiver app, a Care Giver app, and a role-based desktop Admin panel.
+
+---
+
+## Technologies
+
+- React
+- Node.js
+- Database design and data modeling
+- Role-based access control
+- Booking and matching systems
+- Payment, wallet, and escrow workflows
+- Chat systems
+- SRS analysis
+
+---
+
+## Key Contributions
+
+- Translated the SRS into data models, reusable admin-editable reference tables, and implementation-ready user flows
+- Built care request, booking, matching, wallet/escrow, and chat workflows across the Care Receiver and Care Giver apps
+- Worked on registration flows with OTP and KYC identity verification, profile completion, and caregiver credential evaluation
+- Designed role-based admin modules for orders, caregiver verification, support tickets, finance, compliance, and reporting
+- Supported four caregiver matching methods: fast request, top-rated caregiver pick, marketplace broadcasting, and rebooking a previous caregiver
+
+---
+
+## Why This Work Mattered
+
+Hamdel handles medical information, payments, and live care bookings, so the product had to be trustworthy from the start. Working at an early-stage startup meant owning features end to end, from requirements to data modeling to user-facing screens.
+
+---
+
+## What Krutin Learned
+
+- How much a startup product depends on getting the data model right early
+- Working directly from evolving requirements documents and clarifying them with stakeholders
+- Designing role-based systems that handle sensitive medical and financial data responsibly
+- Keeping behavior and shared data consistent across multiple connected applications
+
+---
+
 ## Software Developer
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
@@ -201,6 +257,7 @@ This experience demonstrates:
 
 Krutin has both production-level experience and collaborative development experience.
 
+- He has startup experience building a full-stack care marketplace platform at Hamdel
 - He has worked on a large-scale government application with real users
 - He has experience improving code quality, security, and accessibility
 - He has collaborated in Agile teams and CI/CD workflows

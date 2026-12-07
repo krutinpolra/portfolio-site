@@ -98,6 +98,8 @@ Implemented features:
 
 Current experience:
 
+- Full-Stack Developer at Hamdel Pty Ltd (startup), December 2025 - June 2026.
+- Built a care marketplace platform with Care Receiver, Care Giver, and role-based Admin applications.
 - Software Developer at Ontario Ministry (MPBSDP), May 2025 - December 2025.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.

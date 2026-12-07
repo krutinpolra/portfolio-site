@@ -1480,11 +1480,160 @@ insert into public.experiences (
   slug, title, subtitle, role, organization, location, period, category,
   summary, live_url, repo_url, published_date, updated_date, display_order
 ) values (
+  'hamdel-care-startup', 'Hamdel Care Platform', 'An early-stage care-service startup connecting care receivers with verified caregivers through dedicated mobile, desktop, and admin applications.',
+  'Full-Stack Developer', 'Hamdel Pty Ltd', 'Remote',
+  'Dec 2025 - Jun 2026', 'Startup', 'Helped build Hamdel, a startup care marketplace, by turning a detailed SRS into a full-stack platform spanning Care Receiver, Care Giver, and role-based Admin applications.',
+  null, null, '2025-12-01',
+  '2026-06-01', 1
+)
+on conflict (slug) do update set
+  title = excluded.title,
+  subtitle = excluded.subtitle,
+  role = excluded.role,
+  organization = excluded.organization,
+  location = excluded.location,
+  period = excluded.period,
+  category = excluded.category,
+  summary = excluded.summary,
+  live_url = excluded.live_url,
+  repo_url = excluded.repo_url,
+  published_date = excluded.published_date,
+  updated_date = excluded.updated_date,
+  display_order = excluded.display_order;
+
+delete from public.experience_highlights where experience_id = (select id from public.experiences where slug = 'hamdel-care-startup');
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Translated the "Data Classification and Use Cases" SRS into data models, reusable reference tables, and implementation-ready user flows.', 1
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Built care request, booking, matching, wallet/escrow, and chat workflows across the Care Receiver and Care Giver apps.', 2
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.experience_highlights (experience_id, highlight_text, display_order)
+select id, 'Designed role-based admin modules for orders, caregiver verification, support tickets, finance, compliance, and reporting.', 3
+from public.experiences where slug = 'hamdel-care-startup';
+
+delete from public.experience_metrics where experience_id = (select id from public.experiences where slug = 'hamdel-care-startup');
+
+insert into public.experience_metrics (experience_id, value, label, display_order)
+select id, '3', 'Connected applications', 1
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.experience_metrics (experience_id, value, label, display_order)
+select id, '10+', 'Admin access roles', 2
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.experience_metrics (experience_id, value, label, display_order)
+select id, '4', 'Caregiver matching methods', 3
+from public.experiences where slug = 'hamdel-care-startup';
+
+delete from public.experience_sections where experience_id = (select id from public.experiences where slug = 'hamdel-care-startup');
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'Why This Work Mattered', array['Hamdel is a startup building a care marketplace where families book in-home care and caregivers are verified before they can accept work. The product handles medical information, payments, and live bookings, so it has to be trustworthy from day one.', 'Working at an early-stage company meant owning features end to end, from reading requirements to modeling data to shipping the screens people actually use.']::text[], null, null, 1
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'How It Worked', array['The platform is split into three surfaces: a Care Receiver app for booking care for yourself or a loved one, a Care Giver app for credentials, availability, and appointments, and a desktop Admin panel for running daily operations.', 'I worked from the SRS and its use cases (registration with OTP and KYC, profile completion, care requests, matching, and credential evaluation), turning each flow into screens, validation rules, and the database records it reads and writes.']::text[], null, null, 2
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'Key Decisions', null, null, array['Modeled repeated values (relationships, languages, health conditions, services and rates) as admin-editable reference tables instead of hard-coded options.', 'Favored selection inputs over free typing to keep data clean and forms fast to complete.', 'Kept save, close, and form-progression behavior consistent across all three apps.', 'Scoped admin permissions per role so sensitive medical and financial data is only visible to the teams that need it.']::text[], 3
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'Challenges', null, 'The main challenge was turning a large, evolving SRS into a consistent product while requirements were still being refined in weekly meetings.', array['Handling medical and safety information with compliance-aware access rules.', 'Supporting four matching methods (fast request, top-rated pick, marketplace broadcast, and rebooking) on one booking model.', 'Keeping shared tables such as services and ticket categories identical across the Care Receiver, Care Giver, and Admin apps.']::text[], 4
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.experience_sections (experience_id, title, body, quote, bullets, display_order)
+select id, 'What I Learned', array['I learned how much a startup product depends on getting the data model right early: reusable tables, clear ownership of records, and well-defined flows made every later feature easier to build.', 'It also strengthened my ability to work directly from requirements documents, ask the right clarifying questions, and design role-based systems that handle sensitive data responsibly.']::text[], null, null, 5
+from public.experiences where slug = 'hamdel-care-startup';
+
+insert into public.technologies (name) values ('React') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Node.js') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Database Design') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Role-Based Access Control') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Booking System') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Payment Workflows') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('Chat System') on conflict (name) do nothing;
+
+insert into public.technologies (name) values ('SRS Analysis') on conflict (name) do nothing;
+
+delete from public.experience_technologies where experience_id = (select id from public.experiences where slug = 'hamdel-care-startup');
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 1
+from public.experiences e
+join public.technologies t on t.name = 'React'
+where e.slug = 'hamdel-care-startup'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 2
+from public.experiences e
+join public.technologies t on t.name = 'Node.js'
+where e.slug = 'hamdel-care-startup'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 3
+from public.experiences e
+join public.technologies t on t.name = 'Database Design'
+where e.slug = 'hamdel-care-startup'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 4
+from public.experiences e
+join public.technologies t on t.name = 'Role-Based Access Control'
+where e.slug = 'hamdel-care-startup'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 5
+from public.experiences e
+join public.technologies t on t.name = 'Booking System'
+where e.slug = 'hamdel-care-startup'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 6
+from public.experiences e
+join public.technologies t on t.name = 'Payment Workflows'
+where e.slug = 'hamdel-care-startup'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 7
+from public.experiences e
+join public.technologies t on t.name = 'Chat System'
+where e.slug = 'hamdel-care-startup'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experience_technologies (experience_id, technology_id, display_order)
+select e.id, t.id, 8
+from public.experiences e
+join public.technologies t on t.name = 'SRS Analysis'
+where e.slug = 'hamdel-care-startup'
+on conflict (experience_id, technology_id) do update set display_order = excluded.display_order;
+
+insert into public.experiences (
+  slug, title, subtitle, role, organization, location, period, category,
+  summary, live_url, repo_url, published_date, updated_date, display_order
+) values (
   'my-benefits-platform', 'My Benefits Platform', 'A public-sector benefits platform focused on secure, accessible, and maintainable digital service delivery.',
   'Software Developer', 'Ontario Ministry (MPBSDP)', 'Toronto, ON',
   'May 2025 - December 2025', 'Public Sector', 'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
   'https://mybenefits.mcss.gov.on.ca/auth/login', null, '2025-05-01',
-  '2026-05-01', 1
+  '2026-05-01', 2
 )
 on conflict (slug) do update set
   title = excluded.title,
@@ -1602,7 +1751,7 @@ insert into public.experiences (
   'Junior Developer', 'Seneca Software Developers Club (SSDC)', 'Toronto, ON',
   'Oct 2024 - Dec 2024', 'Academic / Collaborative Development', 'Collaborated with a student-led development club to build web projects, mentor peers, and support technical workshops focused on React, TypeScript, and API integration.',
   null, null, '2024-10-01',
-  '2024-12-01', 2
+  '2024-12-01', 3
 )
 on conflict (slug) do update set
   title = excluded.title,
@@ -1726,7 +1875,7 @@ insert into public.experiences (
   'Junior Software Support Engineer', 'Integrated I.T. Solutions', 'India',
   'Oct 2021 - Feb 2023', 'Technical Support', 'Provided first-level technical support, software testing assistance, and documentation for clients and internal users while collaborating with development teams to resolve issues.',
   null, null, '2021-10-01',
-  '2023-02-01', 3
+  '2023-02-01', 4
 )
 on conflict (slug) do update set
   title = excluded.title,
@@ -2554,6 +2703,62 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 ---
 
+## Full-Stack Developer
+
+**Organization:** Hamdel Pty Ltd (startup)  
+**Location:** Remote  
+**Period:** December 2025 – June 2026  
+**Category:** Startup  
+**Platform:** Hamdel Care Platform
+
+---
+
+## Summary
+
+Krutin worked at Hamdel, an early-stage startup building a care marketplace that connects care receivers (patients and their families) with verified caregivers.
+
+He helped turn a detailed SRS ("Data Classification and Use Cases") into a full-stack platform with three connected applications: a Care Receiver app, a Care Giver app, and a role-based desktop Admin panel.
+
+---
+
+## Technologies
+
+- React
+- Node.js
+- Database design and data modeling
+- Role-based access control
+- Booking and matching systems
+- Payment, wallet, and escrow workflows
+- Chat systems
+- SRS analysis
+
+---
+
+## Key Contributions
+
+- Translated the SRS into data models, reusable admin-editable reference tables, and implementation-ready user flows
+- Built care request, booking, matching, wallet/escrow, and chat workflows across the Care Receiver and Care Giver apps
+- Worked on registration flows with OTP and KYC identity verification, profile completion, and caregiver credential evaluation
+- Designed role-based admin modules for orders, caregiver verification, support tickets, finance, compliance, and reporting
+- Supported four caregiver matching methods: fast request, top-rated caregiver pick, marketplace broadcasting, and rebooking a previous caregiver
+
+---
+
+## Why This Work Mattered
+
+Hamdel handles medical information, payments, and live care bookings, so the product had to be trustworthy from the start. Working at an early-stage startup meant owning features end to end, from requirements to data modeling to user-facing screens.
+
+---
+
+## What Krutin Learned
+
+- How much a startup product depends on getting the data model right early
+- Working directly from evolving requirements documents and clarifying them with stakeholders
+- Designing role-based systems that handle sensitive medical and financial data responsibly
+- Keeping behavior and shared data consistent across multiple connected applications
+
+---
+
 ## Software Developer
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
@@ -2751,6 +2956,7 @@ This experience demonstrates:
 
 Krutin has both production-level experience and collaborative development experience.
 
+- He has startup experience building a full-stack care marketplace platform at Hamdel
 - He has worked on a large-scale government application with real users
 - He has experience improving code quality, security, and accessibility
 - He has collaborated in Agile teams and CI/CD workflows
@@ -2769,6 +2975,62 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 ---
 
+## Full-Stack Developer
+
+**Organization:** Hamdel Pty Ltd (startup)  
+**Location:** Remote  
+**Period:** December 2025 – June 2026  
+**Category:** Startup  
+**Platform:** Hamdel Care Platform
+
+---
+
+## Summary
+
+Krutin worked at Hamdel, an early-stage startup building a care marketplace that connects care receivers (patients and their families) with verified caregivers.
+
+He helped turn a detailed SRS ("Data Classification and Use Cases") into a full-stack platform with three connected applications: a Care Receiver app, a Care Giver app, and a role-based desktop Admin panel.
+
+---
+
+## Technologies
+
+- React
+- Node.js
+- Database design and data modeling
+- Role-based access control
+- Booking and matching systems
+- Payment, wallet, and escrow workflows
+- Chat systems
+- SRS analysis
+
+---
+
+## Key Contributions
+
+- Translated the SRS into data models, reusable admin-editable reference tables, and implementation-ready user flows
+- Built care request, booking, matching, wallet/escrow, and chat workflows across the Care Receiver and Care Giver apps
+- Worked on registration flows with OTP and KYC identity verification, profile completion, and caregiver credential evaluation
+- Designed role-based admin modules for orders, caregiver verification, support tickets, finance, compliance, and reporting
+- Supported four caregiver matching methods: fast request, top-rated caregiver pick, marketplace broadcasting, and rebooking a previous caregiver
+
+---
+
+## Why This Work Mattered
+
+Hamdel handles medical information, payments, and live care bookings, so the product had to be trustworthy from the start. Working at an early-stage startup meant owning features end to end, from requirements to data modeling to user-facing screens.
+
+---
+
+## What Krutin Learned
+
+- How much a startup product depends on getting the data model right early
+- Working directly from evolving requirements documents and clarifying them with stakeholders
+- Designing role-based systems that handle sensitive medical and financial data responsibly
+- Keeping behavior and shared data consistent across multiple connected applications
+
+---
+
 ## Software Developer
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
@@ -2966,6 +3228,7 @@ This experience demonstrates:
 
 Krutin has both production-level experience and collaborative development experience.
 
+- He has startup experience building a full-stack care marketplace platform at Hamdel
 - He has worked on a large-scale government application with real users
 - He has experience improving code quality, security, and accessibility
 - He has collaborated in Agile teams and CI/CD workflows
@@ -4643,6 +4906,8 @@ Implemented features:
 
 Current experience:
 
+- Full-Stack Developer at Hamdel Pty Ltd (startup), December 2025 - June 2026.
+- Built a care marketplace platform with Care Receiver, Care Giver, and role-based Admin applications.
 - Software Developer at Ontario Ministry (MPBSDP), May 2025 - December 2025.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
@@ -5187,6 +5452,8 @@ Implemented features:
 
 Current experience:
 
+- Full-Stack Developer at Hamdel Pty Ltd (startup), December 2025 - June 2026.
+- Built a care marketplace platform with Care Receiver, Care Giver, and role-based Admin applications.
 - Software Developer at Ontario Ministry (MPBSDP), May 2025 - December 2025.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
