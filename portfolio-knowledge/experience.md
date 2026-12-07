@@ -8,7 +8,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  
-**Period:** May 2025 – May 2026  
+**Period:** May 2025 – December 2025  
 **Category:** Public Sector  
 **Platform:** My Benefits Platform  
 **URL:** https://mybenefits.mcss.gov.on.ca/auth/login

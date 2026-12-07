@@ -366,7 +366,7 @@ export const experiences = [
     role: 'Software Developer',
     organization: 'Ontario Ministry (MPBSDP)',
     location: 'Toronto, ON',
-    period: 'May 2025 - May 2026',
+    period: 'May 2025 - December 2025',
     category: 'Public Sector',
     liveUrl: 'https://mybenefits.mcss.gov.on.ca/auth/login',
     publishedDate: '2025-05-01',

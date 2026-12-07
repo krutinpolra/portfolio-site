@@ -1482,7 +1482,7 @@ insert into public.experiences (
 ) values (
   'my-benefits-platform', 'My Benefits Platform', 'A public-sector benefits platform focused on secure, accessible, and maintainable digital service delivery.',
   'Software Developer', 'Ontario Ministry (MPBSDP)', 'Toronto, ON',
-  'May 2025 - May 2026', 'Public Sector', 'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
+  'May 2025 - December 2025', 'Public Sector', 'Built and improved My Benefits, a large-scale Angular application serving Ontario residents with secure and accessible digital services.',
   'https://mybenefits.mcss.gov.on.ca/auth/login', null, '2025-05-01',
   '2026-05-01', 1
 )
@@ -2558,7 +2558,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  
-**Period:** May 2025 – May 2026  
+**Period:** May 2025 – December 2025  
 **Category:** Public Sector  
 **Platform:** My Benefits Platform  
 **URL:** https://mybenefits.mcss.gov.on.ca/auth/login
@@ -2773,7 +2773,7 @@ This section describes Krutin Polra’s professional and collaborative developme
 
 **Organization:** Ontario Ministry of Public and Business Service Delivery (MPBSDP)  
 **Location:** Toronto, ON  
-**Period:** May 2025 – May 2026  
+**Period:** May 2025 – December 2025  
 **Category:** Public Sector  
 **Platform:** My Benefits Platform  
 **URL:** https://mybenefits.mcss.gov.on.ca/auth/login
@@ -4643,7 +4643,7 @@ Implemented features:
 
 Current experience:
 
-- Software Developer at Ontario Ministry (MPBSDP), May 2025 - May 2026.
+- Software Developer at Ontario Ministry (MPBSDP), May 2025 - December 2025.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
 - Junior Software Support Engineer at Integrated I.T. Solutions, October 2021 - February 2023.
@@ -5187,7 +5187,7 @@ Implemented features:
 
 Current experience:
 
-- Software Developer at Ontario Ministry (MPBSDP), May 2025 - May 2026.
+- Software Developer at Ontario Ministry (MPBSDP), May 2025 - December 2025.
 - Worked on My Benefits, a public-sector Angular application.
 - Focus areas include secure UI components, REST API integration, accessibility, SonarQube remediation, OWASP ZAP support, and Azure DevOps workflows.
 - Junior Software Support Engineer at Integrated I.T. Solutions, October 2021 - February 2023.

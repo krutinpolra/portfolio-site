@@ -42,7 +42,7 @@ export const experienceDetails: ExperienceDetail[] = [
     role: 'Software Developer',
     organization: 'Ontario Ministry (MPBSDP)',
     location: 'Toronto, ON',
-    period: 'May 2025 - May 2026',
+    period: 'May 2025 - December 2025',
     category: 'Public Sector',
     tech: ['Angular', 'TypeScript', 'REST APIs', 'Azure DevOps', 'WCAG'],
     published: '2025-05-01',
